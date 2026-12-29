@@ -15,7 +15,21 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', isDark ? 'light' : 'dark');
 });
 
-// ===== 2) تبديل اللغة =====
+// ===== 2) صورة البروفايل: يجرب png ثم jpg ثم الأفاتار =====
+const profileImg = document.getElementById('profile-img');
+if (profileImg) {
+  profileImg.onerror = function () {
+    if (!this.dataset.triedJpg) {
+      this.dataset.triedJpg = '1';
+      this.src = 'profile.jpg';
+    } else {
+      this.onerror = null;
+      this.src = 'https://ui-avatars.com/api/?name=Mohamed+Naguib&size=220&background=0284c7&color=fff&bold=true';
+    }
+  };
+}
+
+// ===== 3) تبديل اللغة =====
 const langToggle = document.getElementById('lang-toggle');
 
 const translations = {
@@ -161,7 +175,7 @@ langToggle.addEventListener('click', () => {
   applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
 });
 
-// ===== 3) شريط تقدم القراءة =====
+// ===== 4) شريط تقدم القراءة =====
 const progressBar = document.getElementById('progress-bar');
 window.addEventListener('scroll', () => {
   const scrollTop = document.documentElement.scrollTop;
@@ -169,7 +183,7 @@ window.addEventListener('scroll', () => {
   progressBar.style.width = ((scrollTop / height) * 100) + '%';
 });
 
-// ===== 4) أنيميشن المهارات =====
+// ===== 5) أنيميشن المهارات =====
 const bars = document.querySelectorAll('.progress-bar[data-width]');
 const barObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
@@ -181,7 +195,7 @@ const barObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.3 });
 bars.forEach(bar => barObserver.observe(bar));
 
-// ===== 5) ظهور الأقسام =====
+// ===== 6) ظهور الأقسام =====
 const sections = document.querySelectorAll('.section, .hero');
 sections.forEach(sec => {
   sec.style.opacity = '0';
@@ -200,7 +214,7 @@ const sectionObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.08 });
 sections.forEach(sec => sectionObserver.observe(sec));
 
-// ===== 6) تأثير 3D Tilt =====
+// ===== 7) تأثير 3D Tilt =====
 document.querySelectorAll('.tilt').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -215,10 +229,10 @@ document.querySelectorAll('.tilt').forEach(card => {
   });
 });
 
-// ===== 7) زر PDF =====
+// ===== 8) زر PDF =====
 document.getElementById('download-pdf').addEventListener('click', () => window.print());
 
-// ===== 8) الجاليري =====
+// ===== 9) الجاليري =====
 const track = document.getElementById('carousel-track');
 const prevBtn = document.getElementById('carousel-prev');
 const nextBtn = document.getElementById('carousel-next');
@@ -251,25 +265,25 @@ if (track && prevBtn && nextBtn) {
   });
 }
 
-// ===== 9) الشهادات الـ 24 =====
+// ===== 10) شهادات صديقك الـ 24 مع صور PNG المحلية =====
 const localImages = {
-  "CCNA: Introduction to Networks": "ccna.jpg",
-  "Create Digital Content, Communicate & Collaborate Online": "create-digital-content.jpg",
-  "Creating Compelling Reports": "creating-compelling-reports.jpg",
-  "Digital Awareness": "digital-awareness.jpg",
-  "Ethical Hacker": "ethical-hacker.jpg",
-  "Find Insights with AI": "find-insights-ai.jpg",
-  "Introduction to Packet Tracer": "packet-tracer.jpg",
-  "Introduction to Greenhouse Gas Accounting for IT": "greenhouse.jpg",
-  "Introduction to Modern AI": "modern-ai.jpg",
-  "IT Customer Support Basics": "it-support-basics.jpg",
-  "JavaScript Essentials 1": "javascript-essentials.jpg",
-  "Learn with AI": "learn-with-ai.jpg",
-  "Managing a Business Venture": "business-venture.jpg",
-  "Networking Basics": "networking-basics.jpg",
-  "Network Technician Career Path": "network-technician.jpg",
-  "Operating Systems Basics": "os-basics.jpg",
-  "Prompt Like an Engineer": "prompt-engineer.jpg"
+  "CCNA: Introduction to Networks": "ccna-introduction-to-networks.png",
+  "Create Digital Content, Communicate & Collaborate Online": "create-digital-content-communicate-and-collaborate-.png",
+  "Creating Compelling Reports": "creating-compelling-reports.png",
+  "Digital Awareness": "digital-awareness.png",
+  "Ethical Hacker": "ethical-hacker.png",
+  "Find Insights with AI": "find-insights-with-ai.png",
+  "Introduction to Packet Tracer": "Intro2PT.png",
+  "Introduction to Greenhouse Gas Accounting for IT": "introduction-to-greenhouse-gas-accounting-for-it.png",
+  "Introduction to Modern AI": "introduction-to-modern-ai.png",
+  "IT Customer Support Basics": "it-customer-support-basics.png",
+  "JavaScript Essentials 1": "javascript-essentials-1.png",
+  "Learn with AI": "learn-with-ai.png",
+  "Managing a Business Venture": "managing-a-business-venture.png",
+  "Networking Basics": "networking-basics.png",
+  "Network Technician Career Path": "network-technician-career-path.png",
+  "Operating Systems Basics": "operating-systems-basics.png",
+  "Prompt Like an Engineer": "prompt-like-an-engineer.png"
 };
 
 const badgesData = [
@@ -332,7 +346,7 @@ badgesData.forEach(b => {
   badgesContainer.appendChild(card);
 });
 
-// ===== 10) نموذج التواصل =====
+// ===== 11) نموذج التواصل =====
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
