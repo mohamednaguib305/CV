@@ -15,13 +15,13 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', isDark ? 'light' : 'dark');
 });
 
-// ===== 2) صورة البروفايل: يجرب png ثم jpg ثم الأفاتار =====
+// ===== 2) صورة البروفايل (jpg ثم png ثم أفاتار) =====
 const profileImg = document.getElementById('profile-img');
 if (profileImg) {
   profileImg.onerror = function () {
-    if (!this.dataset.triedJpg) {
-      this.dataset.triedJpg = '1';
-      this.src = 'profile.jpg';
+    if (!this.dataset.triedPng) {
+      this.dataset.triedPng = '1';
+      this.src = 'profile.png';
     } else {
       this.onerror = null;
       this.src = 'https://ui-avatars.com/api/?name=Mohamed+Naguib&size=220&background=0284c7&color=fff&bold=true';
@@ -265,7 +265,7 @@ if (track && prevBtn && nextBtn) {
   });
 }
 
-// ===== 10) شهادات صديقك الـ 24 مع صور PNG المحلية =====
+// ===== 10) شهادات صديقك الـ 24 مع الصور المحلية =====
 const localImages = {
   "CCNA: Introduction to Networks": "ccna-introduction-to-networks.png",
   "Create Digital Content, Communicate & Collaborate Online": "create-digital-content-communicate-and-collaborate-.png",
@@ -323,16 +323,23 @@ badgesData.forEach(b => {
   card.rel = 'noopener';
   card.className = 'badge-card';
 
-  const img = document.createElement('img');
-  img.className = 'badge-img';
-  img.alt = b.title;
-
   const localFile = localImages[b.title];
-  img.src = localFile ? localFile : `https://images.credly.com/size/110x110/${b.id}`;
 
-  img.onerror = () => {
-    img.outerHTML = '<div class="fallback-icon">✔</div>';
-  };
+  if (localFile) {
+    const img = document.createElement('img');
+    img.className = 'badge-img';
+    img.alt = b.title;
+    img.src = localFile;
+    img.onerror = () => {
+      img.outerHTML = '<div class="fallback-icon">✔</div>';
+    };
+    card.appendChild(img);
+  } else {
+    const fallback = document.createElement('div');
+    fallback.className = 'fallback-icon';
+    fallback.textContent = '✔';
+    card.appendChild(fallback);
+  }
 
   const info = document.createElement('div');
   info.className = 'badge-info';
@@ -341,7 +348,6 @@ badgesData.forEach(b => {
     <div class="badge-title">${b.title}</div>
   `;
 
-  card.appendChild(img);
   card.appendChild(info);
   badgesContainer.appendChild(card);
 });
