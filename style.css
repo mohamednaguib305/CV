@@ -3,9 +3,9 @@
   --bg-alt: rgba(255, 255, 255, 0.82);
   --text: #0b1f3a;
   --text-muted: #4b637d;
-  --primary: #0284c7;      /* أزرق سماوي ملكي */
-  --primary-2: #10b981;    /* أخضر زمردي */
-  --accent: #f59e0b;       /* كهرماني دافئ */
+  --primary: #0284c7;
+  --primary-2: #10b981;
+  --accent: #f59e0b;
   --border: rgba(2, 132, 199, 0.18);
   --shadow: 0 10px 30px rgba(2, 132, 199, 0.14);
 }
